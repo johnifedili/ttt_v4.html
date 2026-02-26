@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe Game</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-width: 600px;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .turn-indicator {
+      font-size: 18px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+    }
+
+    .square {
+      width: 100px;
+      height: 100px;
+      margin: 5px;
+      border: 2px solid #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      font-weight: 700;
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .square:hover {
+      background: #e9f2ff;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <h1>Tic Tac Toe Game</h1>
+
+    <div class="turn-indicator">X's Turn</div>
+
+    <div class="board">
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="startBtn">Start Game</button>
+
+      <a href="https://en.wikipedia.org/wiki/Tic-tac-toe" target="_blank" rel="noopener noreferrer">
+        Learn about Tic-tac-toe on Wikipedia
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const squares = document.querySelectorAll(".square");
+    const turnIndicator = document.querySelector(".turn-indicator");
+    const startBtn = document.getElementById("startBtn");
+
+    let currentPlayer = "X";
+
+    function updateTurnText() {
+      turnIndicator.textContent = currentPlayer + "'s Turn";
+    }
+
+    function chooseRandomStarter() {
+      currentPlayer = Math.random() < 0.5 ? "X" : "O";
+      updateTurnText();
+    }
+
+    function handleSquareClick(event) {
+      const square = event.currentTarget;
+
+      // requirement: cannot change a square once set
+      if (square.textContent !== "") {
+        return;
+      }
+
+      // place X or O
+      square.textContent = currentPlayer;
+
+      // switch turn
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      updateTurnText();
+    }
+
+    function startGame() {
+      // clear board
+      for (let i = 0; i < squares.length; i++) {
+        squares[i].textContent = "";
+      }
+
+      // requirement: randomly choose who starts
+      chooseRandomStarter();
+    }
+
+    // one handler works for all squares
+    for (let i = 0; i < squares.length; i++) {
+      squares[i].addEventListener("click", handleSquareClick);
+    }
+
+    // Start Game button resets the board + random starter
+    startBtn.addEventListener("click", startGame);
+
+    // initialize on load
+    chooseRandomStarter();
+  </script>
+</body>
+</html>
